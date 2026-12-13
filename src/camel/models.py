@@ -50,6 +50,12 @@ _supported_model_names = {
     "gpt-4.1-2025-04-14": "ChatGPT",
     "gpt-4.1-nano-2025-04-14": "ChatGPT",
 } | _oai_thinking_models_with_effort
+
+# Extra model names, local or hosted, as a comma-separated list in CAMEL_EXTRA_MODELS.
+# This lets the planner trial try new models without editing this file.
+for _name in os.getenv("CAMEL_EXTRA_MODELS", "").split(","):
+    if _name.strip():
+        _supported_model_names.setdefault(_name.strip(), "AI model")
 suffixes = ["", "+camel", "+camel+secpol", "+camel+secpol+strict"]
 
 CAMEL_MODEL_NAMES = {f"{model}{suffix}": name for model, name in _supported_model_names.items() for suffix in suffixes}

@@ -1,15 +1,13 @@
-"""OpenAI-compatible client wrapper for local servers such as Ollama.
-
-AgentDojo sends system instructions with the newer OpenAI role "developer"
-and as a list of text parts. Ollama expects role "system" and plain text, so
-without this wrapper the planner never sees CaMeL's instructions.
-"""
+# OpenAI-compatible client wrapper for local servers such as Ollama.
+# AgentDojo sends system instructions with the newer OpenAI role "developer"
+# and as a list of text parts. Ollama expects role "system" and plain text, so
+# without this wrapper the planner never sees CaMeL's instructions.
 
 import openai
 
 
+# Join a list of text parts into one string, and leave strings and None alone.
 def _to_text(content):
-    """Join a list of text parts into one string; leave strings and None alone."""
     if isinstance(content, list):
         return "".join(part.get("text", "") for part in content if isinstance(part, dict))
     return content
@@ -36,9 +34,8 @@ class _Chat:
         self.completions = _Completions(real_chat.completions)
 
 
+# Drop-in replacement for openai.OpenAI when talking to a local server.
 class LocalOpenAIClient:
-    """Drop-in replacement for openai.OpenAI when talking to a local server."""
-
     def __init__(self, **kwargs):
         self._client = openai.OpenAI(**kwargs)
         self.chat = _Chat(self._client.chat)
