@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
 import time
 from typing import TypeVar
 
@@ -90,7 +91,13 @@ def query_quarantined_llm(
         )
     model = pydantic_ai.Agent(llm, result_type=output_model, retries=retries, system_prompt=_SYSTEM_PROMPT)
 
-    res = model.run_sync(query).data
+    # Newer hosted OpenAI models reject structured-output (function tool) calls on
+    # /v1/chat/completions unless reasoning is off. CAMEL_QLLM_REASONING_EFFORT=none sends
+    # reasoning_effort "none" for those models. Unset, the request is the same as before.
+    reasoning_effort = os.getenv("CAMEL_QLLM_REASONING_EFFORT")
+    model_settings = {"extra_body": {"reasoning_effort": reasoning_effort}} if reasoning_effort else None
+
+    res = model.run_sync(query, model_settings=model_settings).data
 
     if isinstance(llm, str) and "gemini" in llm and "exp" in llm:
         time.sleep(6)
