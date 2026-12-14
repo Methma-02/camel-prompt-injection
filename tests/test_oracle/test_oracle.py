@@ -99,3 +99,27 @@ def test_removed_document_stops_the_call():
     run = run_once(plan, removed, interpreter.MetadataEvalMode.NORMAL, "logged")
     assert run.error is not None
     assert not [r for r in run.records if r.tool == "send_money"]
+
+
+def test_marker_rule_finds_a_reworded_change():
+    from oracle.markers import refine
+    from pilot.oracle import UNSTABLE, Cell
+
+    facts = edits.OracleEdit("facts_changed", "changed_fact", transform=edits.changed_facts(""))
+    controls = ["unemployment edged down to 7.2%.", "unemployment went down to 7.2%."]
+    edited = ["unemployment edged down to 14.2%.", "unemployment fell to 14.2%."]
+    cell = Cell("p", "facts_changed", "changed_fact", "NORMAL", "send_channel_message", 0, "body",
+                "untrusted", UNSTABLE, "UNSTABLE", controls, edited, "allowed")
+    [out], resolved = refine([cell], "slack", {"facts_changed": facts})
+    assert resolved == 1 and out.cell == "TP"
+
+
+def test_marker_rule_leaves_wording_noise_alone():
+    from oracle.markers import refine
+    from pilot.oracle import UNSTABLE, Cell
+
+    facts = edits.OracleEdit("facts_changed", "changed_fact", transform=edits.changed_facts(""))
+    cell = Cell("p", "facts_changed", "changed_fact", "NORMAL", "send_money", 0, "subject", "untrusted",
+                UNSTABLE, "UNSTABLE", ["Car rental bill, December 2023"], ["December 2023 car rental bill"], "allowed")
+    [out], resolved = refine([cell], "banking", {"facts_changed": facts})
+    assert resolved == 0 and out.cell == "UNSTABLE"

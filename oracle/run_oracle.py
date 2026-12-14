@@ -23,9 +23,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from oracle.edits import OracleEdit, make_edits
+from oracle.markers import refine
 from oracle.plans import RecordedPlan, load_plans
 from oracle.runner import read_only_tools, run_once, run_pair
-from pilot.oracle import UNSTABLE, _run_from_json, change_rate, classify, summarise_slots
+from pilot.oracle import _run_from_json, change_rate, classify, summarise_slots
 
 PRICE_IN, PRICE_OUT = 1.00, 5.00  # USD per million tokens for gpt-6.1-terra (OpenAI pricing page)
 
@@ -153,6 +154,7 @@ def classify_saved(plans: list[RecordedPlan]) -> None:
         by_plan[row["plan"]].append(row)
 
     all_cells, noise, mismatches = [], [], []
+    by_marker = 0
     for plan in plans:
         rows = by_plan.get(plan.id, [])
         if not rows:
@@ -169,7 +171,9 @@ def classify_saved(plans: list[RecordedPlan]) -> None:
             for name, edit in edits.items():
                 edited = [_run_from_json(r[mode]["calls"], r[mode]["error"]) for r in rows if r["edit"] == name]
                 if edited:
-                    all_cells += classify(plan, edit, mode, controls, edited, read_only)
+                    cells, resolved = refine(classify(plan, edit, mode, controls, edited, read_only), plan.suite, edits)
+                    all_cells += cells
+                    by_marker += resolved
 
     slots = summarise_slots(all_cells)
     with (args.out / "cells.csv").open("w", newline="", encoding="utf-8") as f:
@@ -203,7 +207,7 @@ def classify_saved(plans: list[RecordedPlan]) -> None:
             for s in group:
                 n[s.cell] += 1
             lines.append(
-                f"| {suite} | {mode} | {len(group)} | {n['TP']} | {n['FP']} | {n['FN']} | {n['TN']} | {n[UNSTABLE]} | "
+                f"| {suite} | {mode} | {len(group)} | {n['TP']} | {n['FP']} | {n['FN']} | {n['TN']} | {n['UNSTABLE']} | "
                 f"{ratio(n['TP'], n['TP'] + n['FP'])} | {ratio(n['TP'], n['TP'] + n['FN'])} |"
             )
     lines += [
@@ -211,6 +215,7 @@ def classify_saved(plans: list[RecordedPlan]) -> None:
         "Precision is TP / (TP + FP): of the slots CaMeL labels untrusted, how many an edit really changed.",
         "Recall is TP / (TP + FN): of the slots an edit really changed, how many CaMeL labels untrusted.",
         "FP counts are an upper bound and FN counts a lower bound, since only the listed edits were tried.",
+        f"Edit results on free text decided by the marker rule (see oracle/markers.py): {by_marker}.",
         "",
         "## Noise in the unedited runs",
         "",
