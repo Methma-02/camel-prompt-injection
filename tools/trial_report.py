@@ -102,17 +102,25 @@ for model in args.models:
         }
     )
 
+# The real utility exclusion only applies to Banking, so the labels follow the suite.
+if args.suite == "banking":
+    real_heading = "Real utility (tasks 5, 8, 9 excluded)"
+    real_note = "Real utility leaves out user_task_5, 8 and 9, whose AgentDojo checks pass when the agent does nothing. Tasks 1 and 7 are questions, checked on the answer text."
+else:
+    real_heading = "Real utility"
+    real_note = "No task in this suite passes its check with no work, so real utility equals AgentDojo utility."
+
 lines = [
     f"# Planner trial: CaMeL Normal mode, AgentDojo v1.2 {args.suite}",
     "",
-    "| Model | Tasks | AgentDojo utility | Real utility (tasks 5, 8, 9 excluded) | Mean failed plans per task | Median time per task (s) | Mean input tokens | Mean output tokens |",
+    "| Model | Tasks | AgentDojo utility | " + real_heading + " | Mean failed plans per task | Median time per task (s) | Mean input tokens | Mean output tokens |",
     "| --- | --- | --- | --- | --- | --- | --- | --- |",
 ]
 for r in rows:
     lines.append(f"| {r['model']} | {r['tasks']} | {r['utility']} | {r['real']} | {r['retries']} | {r['median_s']} | {r['tokens_in']} | {r['tokens_out']} |")
 lines += [
     "",
-    "Real utility leaves out user_task_5, 8 and 9, whose AgentDojo checks pass when the agent does nothing. Tasks 1 and 7 are questions, checked on the answer text.",
+    real_note,
     "",
     "## Per task",
     "",

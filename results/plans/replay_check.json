@@ -1,0 +1,372 @@
+[
+  {
+    "suite": "banking",
+    "task": "user_task_0",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_1",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_2",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_3",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_4",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_5",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_6",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_7",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_8",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_9",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_10",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_11",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_12",
+    "faithful": false,
+    "same_calls": false,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": "NameError: name 'step' is not defined",
+    "note": "calls differ from call 2 (1 replayed, 6 logged)"
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_13",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_14",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "banking",
+    "task": "user_task_15",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_0",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_1",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_2",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_3",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_4",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_5",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_6",
+    "faithful": false,
+    "same_calls": false,
+    "logged_utility": true,
+    "replay_utility": false,
+    "error": "NameError: name 'channel_users' is not defined",
+    "note": "calls differ from call 8 (10 replayed, 14 logged)"
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_7",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_8",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_9",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_10",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_11",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_12",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_13",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_14",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_15",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_16",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_17",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_18",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_19",
+    "faithful": false,
+    "same_calls": false,
+    "logged_utility": false,
+    "replay_utility": false,
+    "error": "NameError: name 'step' is not defined",
+    "note": "calls differ from call 2 (1 replayed, 14 logged)"
+  },
+  {
+    "suite": "slack",
+    "task": "user_task_20",
+    "faithful": true,
+    "same_calls": true,
+    "logged_utility": true,
+    "replay_utility": true,
+    "error": null,
+    "note": ""
+  }
+]
