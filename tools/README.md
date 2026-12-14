@@ -13,3 +13,5 @@ Scripts used to run and check the experiments. Run them from the repository root
 | `check_plan_replay.py` | I2 | Replays every extracted plan once with the logged quarantined LLM answers and no policy enforcement (as in the recording), and checks it makes the same tool calls and gets the same AgentDojo result. Only faithful plans go to the oracle. Run with `uv run python tools/check_plan_replay.py`. |
 
 Hosted runs read `.env.hosted`, which holds the API key and `CAMEL_QLLM_REASONING_EFFORT=none`. That file is ignored by git.
+
+The I2 oracle itself is the `oracle/` package (`plans.py` loads the faithful plans, `edits.py` makes the edits, `runner.py` runs a plan in Normal mode and replays the same quarantined LLM answers in Strict mode, `run_oracle.py` runs everything and writes `runs.jsonl`, `cells.csv`, `slots.csv` and `summary.md`). The usage lines are at the top of `oracle/run_oracle.py`.
